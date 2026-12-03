@@ -37,9 +37,9 @@
       },
       "Be.Vlaanderen.Basisregisters.GrAr.Notifications": {
         "type": "Direct",
-        "requested": "[24.4.1, )",
-        "resolved": "24.4.1",
-        "contentHash": "Fvjz05TA26kP/Ie2+18xMtuHN5j4Y8XDfwEzeAbVI9iFHqJJTBJFcGtJKBOxo5JkK6cmMBPPS0A/sTD6PhEKDg==",
+        "requested": "[26.4.1, )",
+        "resolved": "26.4.1",
+        "contentHash": "dYqoEq47BV+H0tsK/onwGXIqguqobek5ziVni+iL1j5m4gZkTx6+ax+ObZnLYTdXLFCn6pTMmu7ATJaJZEG1sQ==",
         "dependencies": {
           "AWSSDK.SimpleNotificationService": "4.0.2.36"
         }
