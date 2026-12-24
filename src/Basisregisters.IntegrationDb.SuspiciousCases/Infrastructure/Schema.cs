@@ -11,6 +11,9 @@
         public const string ParcelAddresses = "integration_parcel.parcel_latest_item_addresses_v2";
         public const string Postal = "integration_postal.postal_latest_items";
         public const string RoadSegment = "integration_road.road_segment_latest_items";
+        public const string RoadSegmentV2 = "integration_road_v2.road_segment_latest_items";
+        public const string UnjustifiedValidationRoadNodes = "integration_road_v2.unjustified_validation_road_nodes";
+        public const string UnjustifiedGradeJunctions = "integration_road_v2.unjustified_grade_junctions";
         public const string Municipality = "integration_municipality.municipality_latest_items";
         public const string MunicipalityGeometries = "integration_municipality.municipality_geometries";
     }

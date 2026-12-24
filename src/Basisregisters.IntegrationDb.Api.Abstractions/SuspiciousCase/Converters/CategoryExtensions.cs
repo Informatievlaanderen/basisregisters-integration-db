@@ -16,6 +16,8 @@
                 Category.Building => Categorie.Gebouw,
                 Category.BuildingUnit => Categorie.Gebouweenheid,
                 Category.StreetName => Categorie.Straatnaam,
+                Category.RoadNode => Categorie.Wegknoop,
+                Category.GradeJunction => Categorie.GelijkgrondseKruising,
                 _ => throw new ArgumentOutOfRangeException(nameof(category), category, null)
             };
         }

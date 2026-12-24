@@ -66,6 +66,8 @@
                 Category.Building => new Uri(string.Format(responseOptions.BuildingDetailUrl, suspiciousCase.PersistentLocalId)),
                 Category.BuildingUnit => new Uri(string.Format(responseOptions.BuildingUnitDetailUrl, suspiciousCase.PersistentLocalId)),
                 Category.StreetName => new Uri(string.Format(responseOptions.StreetNameDetailUrl, suspiciousCase.PersistentLocalId)),
+                Category.RoadNode => new Uri(string.Format(responseOptions.RoadNodeDetailUrl, suspiciousCase.PersistentLocalId)),
+                Category.GradeJunction => new Uri(string.Format(responseOptions.GradeJunctionDetailUrl, suspiciousCase.PersistentLocalId)),
                 _ => throw new ArgumentOutOfRangeException()
             };
             Description = suspiciousCase.Description;

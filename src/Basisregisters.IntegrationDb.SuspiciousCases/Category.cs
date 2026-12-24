@@ -9,7 +9,9 @@
         RoadSegment = 3,
         Building = 4,
         BuildingUnit = 5,
-        StreetName = 6
+        StreetName = 6,
+        RoadNode = 7,
+        GradeJunction = 8
     }
 
     public static class CategoryExtensions
@@ -24,6 +26,8 @@
                 Category.Building => "Gebouw",
                 Category.BuildingUnit => "Gebouweenheid",
                 Category.StreetName => "Straatnaam",
+                Category.RoadNode => "Wegknoop",
+                Category.GradeJunction => "Gelijkgrondse kruising",
                 _ => throw new ArgumentOutOfRangeException(nameof(category), category, null)
             };
         }

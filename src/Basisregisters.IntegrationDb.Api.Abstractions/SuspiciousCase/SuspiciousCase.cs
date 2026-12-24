@@ -74,6 +74,18 @@
             {
                 SuspiciousCasesType.RoadSegmentLinkedToRetiredStreetName,
                 new SuspiciousCase(Category.RoadSegment, "Straatnaam \"afgekeurd\" of \"gehistoreerd\" met koppeling met een wegsegment", Severity.Incorrect)
+            },
+            {
+                SuspiciousCasesType.UnjustifiedValidationRoadNode,
+                new SuspiciousCase(Category.RoadNode, "Onterechte validatieknoop", Severity.Incorrect)
+            },
+            {
+                SuspiciousCasesType.UnjustifiedGradeJunction,
+                new SuspiciousCase(Category.GradeJunction, "Onterechte gelijkgrondse kruising", Severity.Incorrect)
+            },
+            {
+                SuspiciousCasesType.RoadSegmentWithIncompleteTrafficDirections,
+                new SuspiciousCase(Category.RoadSegment, "Wegsegment met onvolledige verkeerstypes", Severity.Incorrect)
             }
         };
 

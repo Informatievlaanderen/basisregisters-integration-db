@@ -142,6 +142,7 @@ namespace Basisregisters.IntegrationDb.Api.IntegrationTests
                 SchemaLatestItems.ParcelAddresses,
                 SchemaLatestItems.Postal,
                 SchemaLatestItems.RoadSegment,
+                SchemaLatestItems.RoadSegmentV2,
                 SchemaLatestItems.Municipality,
                 SchemaLatestItems.MunicipalityGeometries,
             };
@@ -266,6 +267,29 @@ namespace Basisregisters.IntegrationDb.Api.IntegrationTests
                 );";
             await using var createRoadSegmentTable = new NpgsqlCommand(sql, NpgsqlConnection);
             await createRoadSegmentTable.ExecuteNonQueryAsync();
+
+            sql =
+                @$"CREATE TABLE IF NOT EXISTS {SchemaLatestItems.RoadSegmentV2} (
+                    id integer,
+                    status_id integer,
+                    attributes jsonb,
+                    is_removed boolean,
+                    version_timestamp TIMESTAMP WITH TIME ZONE
+                );
+                CREATE TABLE IF NOT EXISTS {SchemaLatestItems.UnjustifiedValidationRoadNodes} (
+                    road_node_id integer,
+                    road_segment_id_1 integer,
+                    road_segment_id_2 integer,
+                    detected_on_timestamp TIMESTAMP WITH TIME ZONE
+                );
+                CREATE TABLE IF NOT EXISTS {SchemaLatestItems.UnjustifiedGradeJunctions} (
+                    grade_junction_id integer,
+                    road_segment_id_1 integer,
+                    road_segment_id_2 integer,
+                    detected_on_timestamp TIMESTAMP WITH TIME ZONE
+                );";
+            await using var createRoadV2Tables = new NpgsqlCommand(sql, NpgsqlConnection);
+            await createRoadV2Tables.ExecuteNonQueryAsync();
         }
 
         public async Task DisposeAsync()

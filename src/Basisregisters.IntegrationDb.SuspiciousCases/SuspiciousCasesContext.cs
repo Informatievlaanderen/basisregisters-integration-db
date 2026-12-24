@@ -34,6 +34,9 @@
         public DbSet<CurrentStreetNameWithoutLinkedRoadSegments> CurrentStreetNamesWithoutLinkedRoadSegments => Set<CurrentStreetNameWithoutLinkedRoadSegments>();
         public DbSet<RoadSegmentWithSingleLinkedStreetName> RoadSegmentsWithSingleLinkedStreetName => Set<RoadSegmentWithSingleLinkedStreetName>();
         public DbSet<RoadSegmentLinkedToRetiredStreetName> RoadSegmentsLinkedToRetiredStreetName => Set<RoadSegmentLinkedToRetiredStreetName>();
+        public DbSet<RoadSegmentWithIncompleteTrafficDirections> RoadSegmentsWithIncompleteTrafficDirections => Set<RoadSegmentWithIncompleteTrafficDirections>();
+        public DbSet<UnjustifiedValidationRoadNode> UnjustifiedValidationRoadNodes => Set<UnjustifiedValidationRoadNode>();
+        public DbSet<UnjustifiedGradeJunction> UnjustifiedGradeJunctions => Set<UnjustifiedGradeJunction>();
 
         public async Task<IEnumerable<SuspiciousCase>> GetSuspiciousCase(
             SuspiciousCasesType type,
@@ -137,6 +140,32 @@
                     return await RoadSegmentsLinkedToRetiredStreetName
                         .Where(x => x.NisCode == nisCode)
                         .OrderBy(x => x.Description) // Contains the StreetNameName
+                        .Skip(offset)
+                        .Take(limit)
+                        .ToListAsync(ct);
+
+                case SuspiciousCasesType.RoadSegmentWithIncompleteTrafficDirections:
+                    return await RoadSegmentsWithIncompleteTrafficDirections
+                        .Where(x => x.NisCode == nisCode)
+                        .OrderBy(x => x.RoadSegmentPersistentLocalId)
+                        .Skip(offset)
+                        .Take(limit)
+                        .ToListAsync(ct);
+
+                // RoadNode
+                case SuspiciousCasesType.UnjustifiedValidationRoadNode:
+                    return await UnjustifiedValidationRoadNodes
+                        .Where(x => x.NisCode == nisCode)
+                        .OrderBy(x => x.RoadNodePersistentLocalId)
+                        .Skip(offset)
+                        .Take(limit)
+                        .ToListAsync(ct);
+
+                // GradeJunction
+                case SuspiciousCasesType.UnjustifiedGradeJunction:
+                    return await UnjustifiedGradeJunctions
+                        .Where(x => x.NisCode == nisCode)
+                        .OrderBy(x => x.GradeJunctionPersistentLocalId)
                         .Skip(offset)
                         .Take(limit)
                         .ToListAsync(ct);
