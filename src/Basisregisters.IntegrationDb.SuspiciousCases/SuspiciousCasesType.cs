@@ -18,6 +18,9 @@
         RoadSegmentWithSingleLinkedStreetName = 14,
         // ActiveBuildingUnitLinkedToMultipleAddresses = 15,
         CurrentAddressLinkedToProposedStreetName = 16,
-        RoadSegmentLinkedToRetiredStreetName = 17
+        RoadSegmentLinkedToRetiredStreetName = 17,
+        UnjustifiedValidationRoadNode = 18,
+        UnjustifiedGradeJunction = 19,
+        RoadSegmentWithIncompleteTrafficDirections = 20
     }
 }

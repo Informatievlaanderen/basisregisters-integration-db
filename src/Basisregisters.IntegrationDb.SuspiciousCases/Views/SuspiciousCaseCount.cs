@@ -83,6 +83,12 @@ END $$;
               {{CreateScript(SuspiciousCasesType.RoadSegmentWithSingleLinkedStreetName, RoadSegmentWithSingleLinkedStreetNameConfiguration.ViewName)}}
               UNION
               {{CreateScript(SuspiciousCasesType.RoadSegmentLinkedToRetiredStreetName, RoadSegmentLinkedToRetiredStreetNameConfiguration.ViewName)}}
+              UNION
+              {{CreateScript(SuspiciousCasesType.UnjustifiedValidationRoadNode, UnjustifiedValidationRoadNodeConfiguration.ViewName)}}
+              UNION
+              {{CreateScript(SuspiciousCasesType.UnjustifiedGradeJunction, UnjustifiedGradeJunctionConfiguration.ViewName)}}
+              UNION
+              {{CreateScript(SuspiciousCasesType.RoadSegmentWithIncompleteTrafficDirections, RoadSegmentWithIncompleteTrafficDirectionsConfiguration.ViewName)}}
               ;
 
               CREATE UNIQUE INDEX ix_{{ViewName}}_unique ON {{Schema.SuspiciousCases}}.{{ViewName}} (nis_code, type);

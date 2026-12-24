@@ -16,7 +16,7 @@ namespace Basisregisters.IntegrationDb.SuspiciousCases.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.5")
+                .HasAnnotation("ProductVersion", "10.0.11")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "postgis");
@@ -47,7 +47,7 @@ namespace Basisregisters.IntegrationDb.SuspiciousCases.Migrations
 
                     b.ToView("view_active_address_linked_to_multiple_building_units", "integration_suspicious_cases");
 
-                    b.ToSqlQuery("\n                            SELECT\n                                persistent_local_id,\n                                address_persistent_local_id,\n                                nis_code,\n                                description\n                            FROM integration_suspicious_cases.view_active_address_linked_to_multiple_building_units");
+                    b.ToSqlQuery("\r\n                            SELECT\r\n                                persistent_local_id,\r\n                                address_persistent_local_id,\r\n                                nis_code,\r\n                                description\r\n                            FROM integration_suspicious_cases.view_active_address_linked_to_multiple_building_units");
                 });
 
             modelBuilder.Entity("Basisregisters.IntegrationDb.SuspiciousCases.Views.ActiveAddressOutsideMunicipalityBounds", b =>
@@ -75,7 +75,7 @@ namespace Basisregisters.IntegrationDb.SuspiciousCases.Migrations
 
                     b.ToView("view_active_address_outside_municipality_bounds", "integration_suspicious_cases");
 
-                    b.ToSqlQuery("\n                            SELECT\n                                persistent_local_id,\n                                address_persistent_local_id,\n                                nis_code,\n                                description\n                            FROM integration_suspicious_cases.view_active_address_outside_municipality_bounds");
+                    b.ToSqlQuery("\r\n                            SELECT\r\n                                persistent_local_id,\r\n                                address_persistent_local_id,\r\n                                nis_code,\r\n                                description\r\n                            FROM integration_suspicious_cases.view_active_address_outside_municipality_bounds");
                 });
 
             modelBuilder.Entity("Basisregisters.IntegrationDb.SuspiciousCases.Views.ActiveBuildingUnitLinkedToMultipleAddresses", b =>
@@ -103,7 +103,7 @@ namespace Basisregisters.IntegrationDb.SuspiciousCases.Migrations
 
                     b.ToView("view_building_unit_linked_to_multiple_addresses", "integration_suspicious_cases");
 
-                    b.ToSqlQuery("SELECT\n                                persistent_local_id,\n                                building_unit_persistent_local_id,\n                                nis_code,\n                                CONCAT('Gebouweenheid-',  building_unit_persistent_local_id) as description\n                            FROM integration_suspicious_cases.view_building_unit_linked_to_multiple_addresses");
+                    b.ToSqlQuery("SELECT\r\n                                persistent_local_id,\r\n                                building_unit_persistent_local_id,\r\n                                nis_code,\r\n                                CONCAT('Gebouweenheid-',  building_unit_persistent_local_id) as description\r\n                            FROM integration_suspicious_cases.view_building_unit_linked_to_multiple_addresses");
                 });
 
             modelBuilder.Entity("Basisregisters.IntegrationDb.SuspiciousCases.Views.AddressLongerThanTwoYearsProposed", b =>
@@ -131,7 +131,7 @@ namespace Basisregisters.IntegrationDb.SuspiciousCases.Migrations
 
                     b.ToView("view_address_longer_than_two_years_proposed", "integration_suspicious_cases");
 
-                    b.ToSqlQuery("\n                            SELECT\n                                persistent_local_id,\n                                address_persistent_local_id,\n                                nis_code,\n                                description\n                            FROM  integration_suspicious_cases.view_address_longer_than_two_years_proposed");
+                    b.ToSqlQuery("\r\n                            SELECT\r\n                                persistent_local_id,\r\n                                address_persistent_local_id,\r\n                                nis_code,\r\n                                description\r\n                            FROM  integration_suspicious_cases.view_address_longer_than_two_years_proposed");
                 });
 
             modelBuilder.Entity("Basisregisters.IntegrationDb.SuspiciousCases.Views.BuildingLongerThanTwoYearsPlanned", b =>
@@ -159,7 +159,7 @@ namespace Basisregisters.IntegrationDb.SuspiciousCases.Migrations
 
                     b.ToView("view_buildings_longer_than_two_years_planned", "integration_suspicious_cases");
 
-                    b.ToSqlQuery("\n                            SELECT\n                                persistent_local_id,\n                                building_persistent_local_id,\n                                nis_code,\n                                CONCAT('Gebouw-', building_persistent_local_id) as description\n                            FROM  integration_suspicious_cases.view_buildings_longer_than_two_years_planned");
+                    b.ToSqlQuery("\r\n                            SELECT\r\n                                persistent_local_id,\r\n                                building_persistent_local_id,\r\n                                nis_code,\r\n                                CONCAT('Gebouw-', building_persistent_local_id) as description\r\n                            FROM  integration_suspicious_cases.view_buildings_longer_than_two_years_planned");
                 });
 
             modelBuilder.Entity("Basisregisters.IntegrationDb.SuspiciousCases.Views.BuildingUnitsLongerThanTwoYearsPlanned", b =>
@@ -187,7 +187,7 @@ namespace Basisregisters.IntegrationDb.SuspiciousCases.Migrations
 
                     b.ToView("view_building_unit_longer_than_two_years_planned", "integration_suspicious_cases");
 
-                    b.ToSqlQuery("\n                            SELECT\n                                persistent_local_id,\n                                building_unit_persistent_local_id,\n                                nis_code,\n                                CONCAT('Gebouweenheden-',  building_unit_persistent_local_id) as description\n                            FROM  integration_suspicious_cases.view_building_unit_longer_than_two_years_planned");
+                    b.ToSqlQuery("\r\n                            SELECT\r\n                                persistent_local_id,\r\n                                building_unit_persistent_local_id,\r\n                                nis_code,\r\n                                CONCAT('Gebouweenheden-',  building_unit_persistent_local_id) as description\r\n                            FROM  integration_suspicious_cases.view_building_unit_longer_than_two_years_planned");
                 });
 
             modelBuilder.Entity("Basisregisters.IntegrationDb.SuspiciousCases.Views.CurrentAddressLinkedToProposedStreetName", b =>
@@ -215,7 +215,7 @@ namespace Basisregisters.IntegrationDb.SuspiciousCases.Migrations
 
                     b.ToView("view_current_address_linked_to_proposed_streetname", "integration_suspicious_cases");
 
-                    b.ToSqlQuery("\n                            SELECT\n                                persistent_local_id,\n                                address_persistent_local_id,\n                                nis_code,\n                                description\n                            FROM  integration_suspicious_cases.view_current_address_linked_to_proposed_streetname");
+                    b.ToSqlQuery("\r\n                            SELECT\r\n                                persistent_local_id,\r\n                                address_persistent_local_id,\r\n                                nis_code,\r\n                                description\r\n                            FROM  integration_suspicious_cases.view_current_address_linked_to_proposed_streetname");
                 });
 
             modelBuilder.Entity("Basisregisters.IntegrationDb.SuspiciousCases.Views.CurrentAddressLinkedWithBuildingUnitButNotWithParcel", b =>
@@ -243,7 +243,7 @@ namespace Basisregisters.IntegrationDb.SuspiciousCases.Migrations
 
                     b.ToView("view_current_address_linked_with_building_unit_but_not_with_parcel", "integration_suspicious_cases");
 
-                    b.ToSqlQuery("SELECT\n                                persistent_local_id,\n                                address_persistent_local_id,\n                                nis_code,\n                                description\n                            FROM integration_suspicious_cases.view_current_address_linked_with_building_unit_but_not_with_parcel");
+                    b.ToSqlQuery("SELECT\r\n                                persistent_local_id,\r\n                                address_persistent_local_id,\r\n                                nis_code,\r\n                                description\r\n                            FROM integration_suspicious_cases.view_current_address_linked_with_building_unit_but_not_with_parcel");
                 });
 
             modelBuilder.Entity("Basisregisters.IntegrationDb.SuspiciousCases.Views.CurrentAddressWithSpecificationDerivedFromBuildingUnitWithoutLinkedBuildingUnit", b =>
@@ -271,7 +271,7 @@ namespace Basisregisters.IntegrationDb.SuspiciousCases.Migrations
 
                     b.ToView("view_current_address_with_specification_derived_from_building_unit_without_linked_building_unit", "integration_suspicious_cases");
 
-                    b.ToSqlQuery("\n                            SELECT\n                                persistent_local_id,\n                                address_persistent_local_id,\n                                nis_code,\n                                description\n                            FROM integration_suspicious_cases.view_current_address_with_specification_derived_from_building_unit_without_linked_building_unit");
+                    b.ToSqlQuery("\r\n                            SELECT\r\n                                persistent_local_id,\r\n                                address_persistent_local_id,\r\n                                nis_code,\r\n                                description\r\n                            FROM integration_suspicious_cases.view_current_address_with_specification_derived_from_building_unit_without_linked_building_unit");
                 });
 
             modelBuilder.Entity("Basisregisters.IntegrationDb.SuspiciousCases.Views.CurrentAddressWithoutLinkedParcelOrBuildingUnit", b =>
@@ -299,7 +299,7 @@ namespace Basisregisters.IntegrationDb.SuspiciousCases.Migrations
 
                     b.ToView("view_current_address_without_linked_parcel_or_building_unit", "integration_suspicious_cases");
 
-                    b.ToSqlQuery("SELECT\n                                persistent_local_id,\n                                address_persistent_local_id,\n                                nis_code,\n                                description\n                            FROM integration_suspicious_cases.view_current_address_without_linked_parcel_or_building_unit");
+                    b.ToSqlQuery("SELECT\r\n                                persistent_local_id,\r\n                                address_persistent_local_id,\r\n                                nis_code,\r\n                                description\r\n                            FROM integration_suspicious_cases.view_current_address_without_linked_parcel_or_building_unit");
                 });
 
             modelBuilder.Entity("Basisregisters.IntegrationDb.SuspiciousCases.Views.CurrentStreetNameWithoutLinkedRoadSegments", b =>
@@ -327,7 +327,7 @@ namespace Basisregisters.IntegrationDb.SuspiciousCases.Migrations
 
                     b.ToView("view_current_street_name_without_linked_road_segments", "integration_suspicious_cases");
 
-                    b.ToSqlQuery("\n                            SELECT\n                                persistent_local_id,\n                                streetname_persistent_local_id,\n                                nis_code,\n                                description\n                            FROM integration_suspicious_cases.view_current_street_name_without_linked_road_segments");
+                    b.ToSqlQuery("\r\n                            SELECT\r\n                                persistent_local_id,\r\n                                streetname_persistent_local_id,\r\n                                nis_code,\r\n                                description\r\n                            FROM integration_suspicious_cases.view_current_street_name_without_linked_road_segments");
                 });
 
             modelBuilder.Entity("Basisregisters.IntegrationDb.SuspiciousCases.Views.Internal.ActiveBuildingUnitWithoutAddress", b =>
@@ -355,7 +355,7 @@ namespace Basisregisters.IntegrationDb.SuspiciousCases.Migrations
 
                     b.ToView("view_active_building_unit_without_address", "integration_suspicious_cases");
 
-                    b.ToSqlQuery("\n                            SELECT\n                                persistent_local_id,\n                                building_unit_persistent_local_id,\n                                nis_code,\n                                CONCAT('Gebouweenheid-',  building_unit_persistent_local_id) as description\n                            FROM integration_suspicious_cases.view_active_building_unit_without_address");
+                    b.ToSqlQuery("\r\n                            SELECT\r\n                                persistent_local_id,\r\n                                building_unit_persistent_local_id,\r\n                                nis_code,\r\n                                CONCAT('Gebouweenheid-',  building_unit_persistent_local_id) as description\r\n                            FROM integration_suspicious_cases.view_active_building_unit_without_address");
                 });
 
             modelBuilder.Entity("Basisregisters.IntegrationDb.SuspiciousCases.Views.ProposedAddressWithoutLinkedParcelOrBuildingUnit", b =>
@@ -383,7 +383,7 @@ namespace Basisregisters.IntegrationDb.SuspiciousCases.Migrations
 
                     b.ToView("view_proposed_address_without_linked_parcel_or_building_unit", "integration_suspicious_cases");
 
-                    b.ToSqlQuery("SELECT\n                                persistent_local_id,\n                                address_persistent_local_id,\n                                nis_code,\n                                description\n                            FROM integration_suspicious_cases.view_proposed_address_without_linked_parcel_or_building_unit");
+                    b.ToSqlQuery("SELECT\r\n                                persistent_local_id,\r\n                                address_persistent_local_id,\r\n                                nis_code,\r\n                                description\r\n                            FROM integration_suspicious_cases.view_proposed_address_without_linked_parcel_or_building_unit");
                 });
 
             modelBuilder.Entity("Basisregisters.IntegrationDb.SuspiciousCases.Views.RoadSegmentLinkedToRetiredStreetName", b =>
@@ -411,7 +411,7 @@ namespace Basisregisters.IntegrationDb.SuspiciousCases.Migrations
 
                     b.ToView("view_road_segment_linked_to_retired_streetname", "integration_suspicious_cases");
 
-                    b.ToSqlQuery("\n                            SELECT\n                                persistent_local_id,\n                                road_segment_persistent_local_id,\n                                nis_code,\n                                description\n                            FROM integration_suspicious_cases.view_road_segment_linked_to_retired_streetname");
+                    b.ToSqlQuery("\r\n                            SELECT\r\n                                persistent_local_id,\r\n                                road_segment_persistent_local_id,\r\n                                nis_code,\r\n                                description\r\n                            FROM integration_suspicious_cases.view_road_segment_linked_to_retired_streetname");
                 });
 
             modelBuilder.Entity("Basisregisters.IntegrationDb.SuspiciousCases.Views.RoadSegmentLongerThanTwoYearsWithPermit", b =>
@@ -439,7 +439,35 @@ namespace Basisregisters.IntegrationDb.SuspiciousCases.Migrations
 
                     b.ToView("view_road_segment_longer_than_two_years_with_permit", "integration_suspicious_cases");
 
-                    b.ToSqlQuery("\n                            SELECT\n                                persistent_local_id,\n                                road_segment_persistent_local_id,\n                                nis_code,\n                                CONCAT('Wegsegment-', road_segment_persistent_local_id) as description\n                            FROM integration_suspicious_cases.view_road_segment_longer_than_two_years_with_permit");
+                    b.ToSqlQuery("\r\n                            SELECT\r\n                                persistent_local_id,\r\n                                road_segment_persistent_local_id,\r\n                                nis_code,\r\n                                CONCAT('Wegsegment-', road_segment_persistent_local_id) as description\r\n                            FROM integration_suspicious_cases.view_road_segment_longer_than_two_years_with_permit");
+                });
+
+            modelBuilder.Entity("Basisregisters.IntegrationDb.SuspiciousCases.Views.RoadSegmentWithIncompleteTrafficDirections", b =>
+                {
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("description");
+
+                    b.Property<string>("NisCode")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("nis_code");
+
+                    b.Property<string>("PersistentLocalId")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("persistent_local_id");
+
+                    b.Property<int>("RoadSegmentPersistentLocalId")
+                        .HasColumnType("integer")
+                        .HasColumnName("road_segment_persistent_local_id");
+
+                    b.ToTable((string)null);
+
+                    b.ToView("view_road_segment_with_incomplete_traffic_directions", "integration_suspicious_cases");
+
+                    b.ToSqlQuery("\n                            SELECT\n                                persistent_local_id,\n                                road_segment_persistent_local_id,\n                                nis_code,\n                                CONCAT('Wegsegment-', road_segment_persistent_local_id) as description\n                            FROM integration_suspicious_cases.view_road_segment_with_incomplete_traffic_directions");
                 });
 
             modelBuilder.Entity("Basisregisters.IntegrationDb.SuspiciousCases.Views.RoadSegmentWithSingleLinkedStreetName", b =>
@@ -467,7 +495,7 @@ namespace Basisregisters.IntegrationDb.SuspiciousCases.Migrations
 
                     b.ToView("view_road_segment_with_single_linked_streetname", "integration_suspicious_cases");
 
-                    b.ToSqlQuery("\n                            SELECT\n                                persistent_local_id,\n                                road_segment_persistent_local_id,\n                                nis_code,\n                                CONCAT('Wegsegment-', road_segment_persistent_local_id) as description\n                            FROM integration_suspicious_cases.view_road_segment_with_single_linked_streetname");
+                    b.ToSqlQuery("\r\n                            SELECT\r\n                                persistent_local_id,\r\n                                road_segment_persistent_local_id,\r\n                                nis_code,\r\n                                CONCAT('Wegsegment-', road_segment_persistent_local_id) as description\r\n                            FROM integration_suspicious_cases.view_road_segment_with_single_linked_streetname");
                 });
 
             modelBuilder.Entity("Basisregisters.IntegrationDb.SuspiciousCases.Views.StreetNameLongerThanTwoYearsProposed", b =>
@@ -495,7 +523,7 @@ namespace Basisregisters.IntegrationDb.SuspiciousCases.Migrations
 
                     b.ToView("view_streetname_longer_than_two_years_proposed", "integration_suspicious_cases");
 
-                    b.ToSqlQuery("\n                            SELECT\n                                persistent_local_id,\n                                streetname_persistent_local_id,\n                                nis_code,\n                                description\n                            FROM  integration_suspicious_cases.view_streetname_longer_than_two_years_proposed");
+                    b.ToSqlQuery("\r\n                            SELECT\r\n                                persistent_local_id,\r\n                                streetname_persistent_local_id,\r\n                                nis_code,\r\n                                description\r\n                            FROM  integration_suspicious_cases.view_streetname_longer_than_two_years_proposed");
                 });
 
             modelBuilder.Entity("Basisregisters.IntegrationDb.SuspiciousCases.Views.SuspiciousCaseCount", b =>
@@ -517,7 +545,63 @@ namespace Basisregisters.IntegrationDb.SuspiciousCases.Migrations
 
                     b.ToView("view_suspicious_cases_counts", "integration_suspicious_cases");
 
-                    b.ToSqlQuery("select\n                                nis_code,\n                                count,\n                                type\n                            FROM integration_suspicious_cases.view_suspicious_cases_counts");
+                    b.ToSqlQuery("select\r\n                                nis_code,\r\n                                count,\r\n                                type\r\n                            FROM integration_suspicious_cases.view_suspicious_cases_counts");
+                });
+
+            modelBuilder.Entity("Basisregisters.IntegrationDb.SuspiciousCases.Views.UnjustifiedGradeJunction", b =>
+                {
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("description");
+
+                    b.Property<int>("GradeJunctionPersistentLocalId")
+                        .HasColumnType("integer")
+                        .HasColumnName("grade_junction_persistent_local_id");
+
+                    b.Property<string>("NisCode")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("nis_code");
+
+                    b.Property<string>("PersistentLocalId")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("persistent_local_id");
+
+                    b.ToTable((string)null);
+
+                    b.ToView("view_unjustified_grade_junction", "integration_suspicious_cases");
+
+                    b.ToSqlQuery("\n                            SELECT\n                                persistent_local_id,\n                                grade_junction_persistent_local_id,\n                                nis_code,\n                                CONCAT('GelijkgrondseKruising-', grade_junction_persistent_local_id) as description\n                            FROM integration_suspicious_cases.view_unjustified_grade_junction");
+                });
+
+            modelBuilder.Entity("Basisregisters.IntegrationDb.SuspiciousCases.Views.UnjustifiedValidationRoadNode", b =>
+                {
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("description");
+
+                    b.Property<string>("NisCode")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("nis_code");
+
+                    b.Property<string>("PersistentLocalId")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("persistent_local_id");
+
+                    b.Property<int>("RoadNodePersistentLocalId")
+                        .HasColumnType("integer")
+                        .HasColumnName("road_node_persistent_local_id");
+
+                    b.ToTable((string)null);
+
+                    b.ToView("view_unjustified_validation_road_node", "integration_suspicious_cases");
+
+                    b.ToSqlQuery("\n                            SELECT\n                                persistent_local_id,\n                                road_node_persistent_local_id,\n                                nis_code,\n                                CONCAT('Wegknoop-', road_node_persistent_local_id) as description\n                            FROM integration_suspicious_cases.view_unjustified_validation_road_node");
                 });
 #pragma warning restore 612, 618
         }

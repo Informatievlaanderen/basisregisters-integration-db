@@ -8,6 +8,8 @@
         public required string StreetNameDetailUrl { get; set; }
         public required string ParcelDetailUrl { get; set; }
         public required string RoadSegmentDetailUrl { get; set; }
+        public required string RoadNodeDetailUrl { get; set; }
+        public required string GradeJunctionDetailUrl { get; set; }
         public required string SuspiciousCasesTypeUrl { get; set; }
         public required string SuspiciousCasesTypeNextUrl { get; set; }
     }

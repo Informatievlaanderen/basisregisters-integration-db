@@ -42,6 +42,18 @@ namespace Basisregisters.IntegrationDb.Api.Abstractions.SuspiciousCase.List
         /// Straatnaam.
         /// </summary>
         [EnumMember]
-        Straatnaam = 6
+        Straatnaam = 6,
+
+        /// <summary>
+        /// Wegknoop.
+        /// </summary>
+        [EnumMember]
+        Wegknoop = 7,
+
+        /// <summary>
+        /// Gelijkgrondse kruising.
+        /// </summary>
+        [EnumMember]
+        GelijkgrondseKruising = 8
     }
 }
